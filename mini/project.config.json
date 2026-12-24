@@ -1,0 +1,9 @@
+{
+  "appid": "wx8d5496f9a5d5f3dd",
+  "compileType": "miniprogram",
+  "projectname": "AnnualVoteCloudTest",
+  "setting": {
+    "urlCheck": true,
+    "es6": true
+  }
+}

@@ -1,0 +1,14 @@
+<view class="hero">✦　联调测试 · 请勿填写真实信息<view class="title">年度人气团队</view>每人一票 · 请投给其他团队</view>
+<view wx:if="{{loading}}">正在加载投票信息…</view>
+<view wx:elif="{{failed}}">无法加载投票信息<button bindtap="back">重新连接</button></view>
+<view wx:elif="{{!active}}">投票尚未开放或已暂停<button bindtap="back">刷新状态</button></view>
+<view wx:elif="{{stage===0}}">
+<picker range="{{teams}}" range-key="name" bindchange="group">{{team.name || '选择部门'}}</picker>
+<picker range="{{names}}" range-key="name" bindchange="member">{{person.name || '选择姓名'}}</picker>
+<input type="number" maxlength="20" placeholder="请输入现场领取的参会号" bindinput="number" value="{{num}}"/>
+<view>保留号码开头的 0，确认投票后绑定。</view><button bindtap="check">进入投票</button></view>
+<view wx:elif="{{stage===1}}">
+<button wx:for="{{teams}}" wx:key="id" data-i="{{index}}" bindtap="pick" disabled="{{item.id===auth.team}}" class="{{target.id===item.id?'chosen':'card'}}">
+<image wx:if="{{item.pic}}" src="{{item.photo}}" mode="aspectFill"/>{{item.name}}{{item.id===auth.team?' · 本组':''}}</button>
+<button disabled="{{!target || sending}}" loading="{{sending}}" bindtap="vote">确认投票</button><button class="card" disabled="{{sending}}" bindtap="back">重新核对身份</button></view>
+<view wx:else class="title">✓ 投票成功，感谢参与</view>
